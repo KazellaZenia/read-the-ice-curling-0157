@@ -1,4 +1,5 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
+// Read the Ice — Sweep-Straight Curling: hand-in program for the make.fun curling bounty.
+// The game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
 // screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
@@ -39,10 +40,9 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 try {
-  writeFileSync(
-    join(out, 'dossier.json'),
-    buildDossier(out, caps),
-  );
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  console.log('Read the Ice hand-in: game/, screenshots/ and dossier.json (' + dossier.length + ' chars) written to ' + out);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
